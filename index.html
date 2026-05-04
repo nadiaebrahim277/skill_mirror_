@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMirror Style Skill App</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg,#6a11cb,#2575fc);
+      color:#fff;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .header{
+      text-align:center;
+      padding:20px;
+    }
+
+    .header h1{
+      margin:0;
+      font-size:32px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:15px;
+    }
+
+    .card{
+      background:#ffffff;
+      color:#333;
+      padding:15px;
+      border-radius:15px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-3px);
+    }
+
+    h2{margin-top:0;}
+
+    .skills{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .skill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:#f4f4f4;
+      padding:10px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:14px;
+      color:#333;
+    }
+
+    button{
+      background:#2575fc;
+      color:#fff;
+      border:none;
+      padding:12px;
+      width:100%;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:10px;
+    }
+
+    button:hover{
+      background:#1a5edb;
+    }
+
+    .result{
+      margin-top:15px;
+      padding:20px;
+      border-radius:15px;
+      background:linear-gradient(135deg,#ffffff,#f3f3f3);
+      color:#222;
+      animation:fadeIn 0.6s ease;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+      border-left:6px solid #2575fc;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .level{
+      font-weight:bold;
+      font-size:20px;
+      color:#2575fc;
+    }
+
+    .motivation{
+      font-size:16px;
+      margin-top:8px;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>🧠 Skill Mirror</h1>
+    <p>Check your skills & grow your future</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>📘 Reading Idea</h2>
+      <p>Digital workplace requires technical & soft skills to succeed in modern jobs.</p>
+    </div>
+
+    <div class="card">
+      <h2>🚀 Select Your Skills</h2>
+
+      <div class="skills">
+        <label class="skill"><input type="checkbox" value="Communication"> Communication</label>
+        <label class="skill"><input type="checkbox" value="Teamwork"> Teamwork</label>
+        <label class="skill"><input type="checkbox" value="Time Management"> Time Management</label>
+        <label class="skill"><input type="checkbox" value="Problem Solving"> Problem Solving</label>
+        <label class="skill"><input type="checkbox" value="Technical Skills"> Technical Skills</label>
+        <label class="skill"><input type="checkbox" value="Creativity"> Creativity</label>
+        <label class="skill"><input type="checkbox" value="Leadership"> Leadership</label>
+        <label class="skill"><input type="checkbox" value="Adaptability"> Adaptability</label>
+        <label class="skill"><input type="checkbox" value="Critical Thinking"> Critical Thinking</label>
+        <label class="skill"><input type="checkbox" value="Digital Skills"> Digital Skills</label>
+        <label class="skill"><input type="checkbox" value="Research Skills"> Research Skills</label>
+        <label class="skill"><input type="checkbox" value="Writing (Word & Docs)"> Writing (Word & Docs)</label>
+        <label class="skill"><input type="checkbox" value="Programming Basics"> Programming Basics</label>
+        <label class="skill"><input type="checkbox" value="Data Analysis"> Data Analysis</label>
+        <label class="skill"><input type="checkbox" value="Cyber Security"> Cyber Security</label>
+      </div>
+
+      <button onclick="checkSkills()">Analyze My Skills</button>
+
+      <div id="output" class="result" style="display:none;"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function checkSkills(){
+
+  const selected = [...document.querySelectorAll('input[type=checkbox]:checked')]
+    .map(e => e.value);
+
+  const all = [
+    "Communication","Teamwork","Time Management","Problem Solving","Technical Skills",
+    "Creativity","Leadership","Adaptability","Critical Thinking","Digital Skills",
+    "Research Skills","Writing (Word & Docs)","Programming Basics","Data Analysis","Cyber Security"
+  ];
+
+  let missing = all.filter(s => !selected.includes(s));
+  let score = Math.round((selected.length / all.length) * 100);
+
+  let levels = ["Beginner 🌱","Rising Talent ⚡","Skilled 🚀","Professional 🔥"];
+
+  let messages = [
+    ["💡 Every expert was once a beginner. Keep going!","🌱 Small steps lead to big success!","💪 Don’t stop now, you’re improving!"],
+    ["⚡ Great progress! Keep pushing forward!","🌟 You are building strong skills!","🔥 Almost there, keep it up!"],
+    ["🚀 You are becoming very strong!","💼 Excellent skills development!","🌟 Future-ready mindset!"],
+    ["🔥 Outstanding! You are job-ready!","🏆 You are at a professional level!","🚀 The world is yours now!"]
+  ];
+
+  let index = 0;
+  if(score >= 80) index = 3;
+  else if(score >= 60) index = 2;
+  else if(score >= 40) index = 1;
+
+  let level = levels[index];
+
+  let msgList = messages[index];
+  let msg = msgList[(score + selected.length) % msgList.length];
+
+  let html = `
+    <div class='level'>${level}</div>
+    <p>📊 Score: ${score}/100</p>
+    <p class='motivation'>${msg}</p>
+  `;
+
+  if(missing.length > 0){
+    html += "<p><b>📚 Skills to improve:</b></p><ul>";
+    missing.forEach(m => html += `<li>✨ ${m}</li>`);
+    html += "</ul>";
+  } else {
+    html += "<p>🎉 You mastered all skills! You are unstoppable! 🚀</p>";
+  }
+
+  const out = document.getElementById("output");
+  out.style.display = "block";
+  out.innerHTML = html;
+
+}
+</script>
+
+</body>
+</html>
+
+
+
